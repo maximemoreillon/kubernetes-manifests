@@ -29,7 +29,7 @@ spec:
             claimName: homeassistant
       containers:
         - name: homeassistant
-          image: ghcr.io/home-assistant/home-assistant:latest
+          image: ghcr.io/home-assistant/home-assistant
           volumeMounts:
             - mountPath: /config
               name: homeassistant

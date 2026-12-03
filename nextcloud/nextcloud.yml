@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: nextcloud
-          image: nextcloud:30.0.2
+          image: nextcloud:30.0.17
           volumeMounts:
             - mountPath: /var/www/html
               name: nextcloud

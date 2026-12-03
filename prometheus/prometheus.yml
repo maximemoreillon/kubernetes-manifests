@@ -14,10 +14,13 @@ data:
         static_configs:
           - targets: ["localhost:9090"]
 
-      # Example: a node-exporter reachable from the cluster
-      # - job_name: node-exporter
-      #   static_configs:
-      #     - targets: ["192.168.1.10:9100"]
+      # One target per node, through the headless Service in node-exporter/node-exporter.yml
+      # (assumes node-exporter runs in the same namespace)
+      - job_name: node-exporter
+        dns_sd_configs:
+          - names: ["node-exporter"]
+            type: A
+            port: 9100
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

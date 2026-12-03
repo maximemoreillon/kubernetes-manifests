@@ -14,6 +14,8 @@ kind: Deployment
 metadata:
   name: mosquitto
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:
@@ -44,7 +46,6 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: mosquitto-config
-  namespace: moreillon
 data:
   mosquitto.conf: |
 

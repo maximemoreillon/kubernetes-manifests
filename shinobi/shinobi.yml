@@ -36,6 +36,8 @@ kind: Deployment
 metadata:
   name: shinobi
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:

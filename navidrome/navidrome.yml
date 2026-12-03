@@ -25,6 +25,8 @@ kind: Deployment
 metadata:
   name: navidrome
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:

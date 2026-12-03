@@ -24,7 +24,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: frigate
-  namespace: frigate
 spec:
   replicas: 1
   strategy:

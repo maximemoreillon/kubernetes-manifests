@@ -14,6 +14,8 @@ kind: Deployment
 metadata:
   name: homeassistant
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:
@@ -38,7 +40,6 @@ apiVersion: v1
 kind: Service
 metadata:
   name: homeassistant
-  namespace: homeassistant
 spec:
   ports:
     - port: 8123

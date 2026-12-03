@@ -1,0 +1,71 @@
+# Uses SQLite, stored with the encryption key in /home/node/.n8n.
+# For PostgreSQL, set DB_TYPE=postgresdb and the DB_POSTGRESDB_* variables.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: n8n
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: n8n
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: n8n
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: n8n
+    spec:
+      securityContext:
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: n8n
+          image: n8nio/n8n:3.4.3
+          env:
+            - name: GENERIC_TIMEZONE
+              value: UTC
+            # Public URL used for webhooks, change to your own
+            - name: WEBHOOK_URL
+              value: http://localhost:5678/
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 5678
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /healthz/readiness
+              port: 5678
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          volumeMounts:
+            - mountPath: /home/node/.n8n
+              name: data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: n8n
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: n8n
+spec:
+  ports:
+    - port: 5678
+  selector:
+    app.kubernetes.io/name: n8n
+  type: ClusterIP

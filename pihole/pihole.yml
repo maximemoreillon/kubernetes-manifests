@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pihole-env
+type: Opaque
+stringData:
+  # Web interface password
+  FTLCONF_webserver_api_password: mypassword
+---
+# /etc/pihole: pihole.toml, query history and blocklists
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pihole
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pihole
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pihole
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pihole
+    spec:
+      containers:
+        - name: pihole
+          image: pihole/pihole:2026.11.0
+          envFrom:
+            - secretRef:
+                name: pihole-env
+          env:
+            - name: TZ
+              value: UTC
+            # Answer queries coming from other subnets (pod network, LAN through the Service)
+            - name: FTLCONF_dns_listeningMode
+              value: all
+          volumeMounts:
+            - mountPath: /etc/pihole
+              name: data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: pihole
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pihole
+spec:
+  ports:
+    - port: 80
+  selector:
+    app.kubernetes.io/name: pihole
+  type: ClusterIP
+---
+# To serve DNS to the LAN, change the type to LoadBalancer or NodePort, or add externalIPs
+apiVersion: v1
+kind: Service
+metadata:
+  name: pihole-dns
+spec:
+  ports:
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+    - name: dns-udp
+      port: 53
+      protocol: UDP
+  selector:
+    app.kubernetes.io/name: pihole
+  type: ClusterIP

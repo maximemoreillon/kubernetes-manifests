@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
         - name: headscale
-          image: docker.io/headscale/headscale:latest
+          image: docker.io/headscale/headscale:v0.29.8
           command:
             - headscale
           args:

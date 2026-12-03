@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: adminer
-          image: adminer
+          image: adminer:6.3.1
 ---
 apiVersion: v1
 kind: Service

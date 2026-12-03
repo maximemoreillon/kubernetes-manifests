@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: trilium
-          image: zadam/trilium
+          image: triliumnext/trilium:v0.108.0
           volumeMounts:
             - mountPath: /home/node/trilium-data
               name: trilium

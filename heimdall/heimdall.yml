@@ -31,7 +31,7 @@ spec:
             claimName: heimdall
       containers:
         - name: heimdall
-          image: lscr.io/linuxserver/heimdall:latest
+          image: lscr.io/linuxserver/heimdall:2.8.5
           env:
             - name: PUID
               value: "1000"

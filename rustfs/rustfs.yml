@@ -31,7 +31,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: rustfs
-          image: rustfs/rustfs:latest
+          image: rustfs/rustfs:1.0.7
           resources: {}
           env: []
           volumeMounts:

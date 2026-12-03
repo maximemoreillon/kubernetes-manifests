@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
         - name: photoprism
-          image: photoprism/photoprism
+          image: photoprism/photoprism:261029
           env:
             - name: PHOTOPRISM_ADMIN_USER
               value: admin

@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: mosquitto
-          image: eclipse-mosquitto
+          image: eclipse-mosquitto:2.1.4-alpine
           volumeMounts:
             - mountPath: /mosquitto/config/
               name: config

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: mongo-express
-          image: mongo-express
+          image: mongo-express:1.0.2
           env:
             - name: ME_CONFIG_MONGODB_URL
               value: mongodb://172.16.98.151

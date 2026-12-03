@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: firefly-iii
-          image: fireflyiii/core:latest
+          image: fireflyiii/core:version-6.7.15
           envFrom:
             - secretRef:
                 name: firefly-iii-env

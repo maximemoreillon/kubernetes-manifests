@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: nocodb
-          image: nocodb/nocodb
+          image: nocodb/nocodb:2026.11.0
           env:
             - name: NC_DB
               value: pg://postgres:5432?u=nocodb&p=nocodb&d=nocodb

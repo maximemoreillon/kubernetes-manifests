@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: guacamole
-          image: guacamole/guacamole
+          image: guacamole/guacamole:1.6.0
           env:
             - name: POSTGRESQL_HOSTNAME
               value: postgres

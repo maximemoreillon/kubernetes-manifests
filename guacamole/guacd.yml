@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: guacd
-          image: guacamole/guacd
+          image: guacamole/guacd:1.6.0
 ---
 apiVersion: v1
 kind: Service

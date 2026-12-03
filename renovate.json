@@ -17,9 +17,19 @@
       "versioning": "regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})$"
     },
     {
-      "description": "MinIO tags look like RELEASE.2025-09-07T16-13-09Z",
-      "matchPackageNames": ["quay.io/minio/minio"],
+      "description": "Silo (MinIO fork) tags look like RELEASE.2026-11-12T00-00-00Z",
+      "matchPackageNames": ["pgsty/silo"],
       "versioning": "regex:^RELEASE\\.(?<major>\\d+)-(?<minor>\\d+)-(?<patch>\\d+)T.*Z$"
+    },
+    {
+      "description": "Firefly III tags look like version-6.7.15",
+      "matchPackageNames": ["fireflyiii/core"],
+      "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "n8n publishes betas as regular versions (only the stable tag tells them apart), so review its updates",
+      "matchPackageNames": ["n8nio/n8n"],
+      "automerge": false
     }
   ]
 }

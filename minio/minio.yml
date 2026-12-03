@@ -31,12 +31,15 @@ spec:
             claimName: minio
       containers:
         - name: minio
-          image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
-          command:
-            - /bin/bash
-            - -c
+          # MinIO no longer publishes its community images. Silo is a maintained, drop-in fork of MinIO
+          # by Pigsty (https://github.com/pgsty/silo), configured with the same MINIO_* variables.
+          image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+          # The image's entrypoint runs these arguments as "silo server ..."
           args:
-            - minio server /data --address :9000
+            - server
+            - /data
+            - --address
+            - :9000
           volumeMounts:
             - mountPath: /data
               name: minio

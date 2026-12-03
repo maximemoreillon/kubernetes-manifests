@@ -31,7 +31,7 @@ spec:
             claimName: wordpress
       containers:
         - name: wordpress
-          image: wordpress
+          image: wordpress:7.1.5
           env:
             - name: WORDPRESS_DB_HOST
               value: mysql

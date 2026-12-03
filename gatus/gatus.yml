@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: gatus
-          image: twinproduction/gatus
+          image: twinproduction/gatus:v5.38.0
           volumeMounts:
             - mountPath: /config
               name: config

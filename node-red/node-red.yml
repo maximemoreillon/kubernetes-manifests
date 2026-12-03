@@ -32,7 +32,7 @@ spec:
             claimName: node-red
       containers:
         - name: node-red
-          image: nodered/node-red
+          image: nodered/node-red:5.0.10
           volumeMounts:
             - mountPath: /data
               name: node-red

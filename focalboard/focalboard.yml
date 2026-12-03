@@ -28,7 +28,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: focalboard
-          image: mattermost/focalboard
+          image: mattermost/focalboard:7.11.4
           volumeMounts:
             - mountPath: /opt/focalboard/data
               name: focalboard

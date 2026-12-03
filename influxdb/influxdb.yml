@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: influxdb
-          image: influxdb
+          image: influxdb:2.10.1
           volumeMounts:
             - mountPath: /var/lib/influxdb2
               name: influxdb

@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
         - name: syncthing
-          image: syncthing/syncthing
+          image: syncthing/syncthing:2.1.7
           env:
             - name: PUID
               value: "1000"

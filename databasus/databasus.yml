@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: databasus
-          image: databasus/databasus:latest
+          image: databasus/databasus:v3.75.0
           volumeMounts:
             - mountPath: /databasus-data
               name: databasus-data

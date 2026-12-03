@@ -31,7 +31,7 @@ spec:
             claimName: homebox
       containers:
         - name: homebox
-          image: ghcr.io/sysadminsmedia/homebox:latest
+          image: ghcr.io/sysadminsmedia/homebox:0.27.1
           volumeMounts:
             - mountPath: /data
               name: homebox

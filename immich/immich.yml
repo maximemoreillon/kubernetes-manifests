@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: immich
-          image: ghcr.io/immich-app/immich-server:release
+          image: ghcr.io/immich-app/immich-server:v3.4.2
           env:
             - name: IMMICH_PORT
               value: "2283"

@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: vaultwarden
-          image: vaultwarden/server:latest
+          image: vaultwarden/server:1.37.5
           volumeMounts:
             - mountPath: /data
               name: vaultwarden-data

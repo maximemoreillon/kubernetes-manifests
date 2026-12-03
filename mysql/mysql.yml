@@ -31,7 +31,7 @@ spec:
             claimName: mysql
       containers:
         - name: mysql
-          image: mysql
+          image: mysql:26.10.0
           env:
             - name: MYSQL_ROOT_PASSWORD
               value: keyboardcat

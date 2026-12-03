@@ -31,7 +31,7 @@ spec:
             claimName: postgres
       containers:
         - name: postgres
-          image: postgres
+          image: postgres:19.0
           env:
             - name: POSTGRES_PASSWORD
               value: mypassword

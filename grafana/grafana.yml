@@ -31,7 +31,7 @@ spec:
             claimName: grafana
       containers:
         - name: grafana
-          image: grafana/grafana
+          image: grafana/grafana:13.3.2
           # env:
           # - name: GF_INSTALL_PLUGINS
           #   value: yesoreyeram-infinity-datasource

@@ -1,0 +1,105 @@
+# Uses SQLite (stored in the data PVC). For PostgreSQL, set PAPERLESS_DBHOST and related variables.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: paperless-ngx-env
+type: Opaque
+stringData:
+  PAPERLESS_SECRET_KEY: change-me-to-a-long-random-string
+  # Creates this admin user on first start
+  PAPERLESS_ADMIN_USER: admin
+  PAPERLESS_ADMIN_PASSWORD: mypassword
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: paperless-ngx-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: paperless-ngx-media
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+---
+# Documents dropped here are imported automatically
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: paperless-ngx-consume
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paperless-ngx
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: paperless-ngx
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: paperless-ngx
+    spec:
+      containers:
+        - name: paperless-ngx
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+          envFrom:
+            - secretRef:
+                name: paperless-ngx-env
+          env:
+            - name: PAPERLESS_REDIS
+              value: redis://redis:6379
+            - name: PAPERLESS_URL
+              value: http://localhost:8000
+            - name: PAPERLESS_TIME_ZONE
+              value: UTC
+            - name: PAPERLESS_OCR_LANGUAGE
+              value: eng
+          volumeMounts:
+            - mountPath: /usr/src/paperless/data
+              name: data
+            - mountPath: /usr/src/paperless/media
+              name: media
+            - mountPath: /usr/src/paperless/consume
+              name: consume
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: paperless-ngx-data
+        - name: media
+          persistentVolumeClaim:
+            claimName: paperless-ngx-media
+        - name: consume
+          persistentVolumeClaim:
+            claimName: paperless-ngx-consume
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: paperless-ngx
+spec:
+  ports:
+    - port: 8000
+  selector:
+    app.kubernetes.io/name: paperless-ngx
+  type: ClusterIP

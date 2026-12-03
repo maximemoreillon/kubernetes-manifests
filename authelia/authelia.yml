@@ -1,0 +1,106 @@
+# Minimal configuration: file-based users, SQLite storage and notifications written to a file.
+# Replace the secrets, domains and the example user before use.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: authelia-config
+type: Opaque
+stringData:
+  configuration.yml: |
+    server:
+      address: tcp://0.0.0.0:9091
+    log:
+      level: info
+    identity_validation:
+      reset_password:
+        jwt_secret: change-me-to-a-long-random-string
+    authentication_backend:
+      # The config is mounted read-only, so users can't change or reset their own passwords
+      password_reset:
+        disable: true
+      file:
+        path: /config/users_database.yml
+    access_control:
+      default_policy: one_factor
+    session:
+      secret: change-me-to-another-long-random-string
+      cookies:
+        - domain: example.com
+          authelia_url: https://auth.example.com
+    storage:
+      encryption_key: change-me-to-a-third-long-random-string
+      local:
+        path: /data/db.sqlite3
+    notifier:
+      filesystem:
+        filename: /data/notification.txt
+  # Generate password hashes with: authelia crypto hash generate argon2 --password <password>
+  users_database.yml: |
+    users:
+      admin:
+        displayname: Admin
+        # Password: mypassword
+        password: $argon2id$v=19$m=65536,t=3,p=4$QFs8qSyW3bRTSCXuwto0qw$UsxvfpCdqdBoDH2Z6r5X3oVw6lc3rqTuxMJDD10ccEE
+        email: admin@example.com
+        groups:
+          - admins
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: authelia
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: authelia
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: authelia
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: authelia
+    spec:
+      # Service links would inject AUTHELIA_* variables that Authelia reads as configuration
+      enableServiceLinks: false
+      containers:
+        - name: authelia
+          image: ghcr.io/authelia/authelia:4.39.28
+          command: ["authelia"]
+          ports:
+            - containerPort: 9091
+          volumeMounts:
+            - mountPath: /config
+              name: config
+              readOnly: true
+            - mountPath: /data
+              name: data
+      volumes:
+        - name: config
+          secret:
+            secretName: authelia-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: authelia
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: authelia
+spec:
+  ports:
+    - port: 9091
+  selector:
+    app.kubernetes.io/name: authelia
+  type: ClusterIP

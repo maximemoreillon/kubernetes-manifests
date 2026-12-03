@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: loki
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loki
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: loki
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: loki
+    spec:
+      securityContext:
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: loki
+          image: grafana/loki:3.7.11
+          # Uses the single-binary filesystem config shipped in the image
+          args:
+            - -config.file=/etc/loki/local-config.yaml
+            - -compactor.retention-enabled=true
+            - -compactor.delete-request-store=filesystem
+            - -store.retention=720h # 30 days
+          volumeMounts:
+            - mountPath: /loki
+              name: data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: loki
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: loki
+spec:
+  ports:
+    - port: 3100
+  selector:
+    app.kubernetes.io/name: loki
+  type: ClusterIP

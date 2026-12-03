@@ -14,15 +14,17 @@ spec:
     spec:
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:25.0.6
+          image: quay.io/keycloak/keycloak:26.8.2
           args: ["start-dev"]
           env:
-            - name: KEYCLOAK_ADMIN
+            # Temporary admin user created on first start
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
               value: "admin"
-            - name: KEYCLOAK_ADMIN_PASSWORD
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
               value: "admin"
-            - name: KC_PROXY
-              value: "edge"
+            # Trust X-Forwarded-* headers from a reverse proxy terminating TLS
+            - name: KC_PROXY_HEADERS
+              value: "xforwarded"
             # DB
             - name: KC_DB
               value: postgres

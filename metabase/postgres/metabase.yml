@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: metabase
-          image: metabase/metabase:v0.65.8.1
+          image: metabase/metabase:v0.65.8.2
           env:
             - name: MB_DB_TYPE
               value: postgres

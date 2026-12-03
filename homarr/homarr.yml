@@ -36,6 +36,8 @@ kind: Deployment
 metadata:
   name: homarr
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:

@@ -14,6 +14,8 @@ kind: Deployment
 metadata:
   name: speedtest-tracker
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:
@@ -42,7 +44,8 @@ spec:
             - name: PGID
               value: "1000"
             - name: APP_KEY
-              value: # You can generate a key at https://speedtest-tracker.dev
+              # Placeholder: replace with your own key, e.g. generated at https://speedtest-tracker.dev
+              value: "base64:YWJjZGVmZ2hpamtsbW5vcGFiY2RlZmdoaWprbG1ub3A="
             - name: DISPLAY_TIMEZONE
               value: UTC
             - name: DB_CONNECTION

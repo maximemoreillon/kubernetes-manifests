@@ -15,6 +15,8 @@ kind: Deployment
 metadata:
   name: node-red
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:

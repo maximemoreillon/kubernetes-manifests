@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: pypiserver
-          image: pypiserver/pypiserver:v2.4.0
+          image: pypiserver/pypiserver:v2.4.3
           args: ["run", "-a", ".", "-P", "."]
           volumeMounts:
             - mountPath: /data/packages

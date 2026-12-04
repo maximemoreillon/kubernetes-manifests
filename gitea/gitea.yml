@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: gitea
-          image: docker.gitea.com/gitea:1.23.5
+          image: docker.gitea.com/gitea:1.27.3
           env:
             - name: USER_UID
               value: "1000"

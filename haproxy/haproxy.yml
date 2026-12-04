@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: haproxy
-          image: haproxy:2.3
+          image: haproxy:2.9
           volumeMounts:
             - mountPath: /usr/local/etc/haproxy/haproxy.cfg
               name: haproxy-config

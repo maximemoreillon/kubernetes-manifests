@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: emqx
-          image: emqx:5.4.1
+          image: emqx:5.8.8
           env:
             - name: EMQX_NODE__NAME
               value: emqx@127.0.0.1

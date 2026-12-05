@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
         - name: lldap
-          image: lldap/lldap:2026-09-22
+          image: lldap/lldap:2026-12-04
           ports:
             - containerPort: 3890
               name: ldap

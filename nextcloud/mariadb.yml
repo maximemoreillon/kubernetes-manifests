@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: mariadb
-          image: mariadb:11.5.2
+          image: mariadb:11.8.10
           envFrom:
             - secretRef:
                 name: environment

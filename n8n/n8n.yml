@@ -32,7 +32,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: n8n
-          image: n8nio/n8n:3.4.3
+          image: n8nio/n8n:3.5.3
           env:
             - name: GENERIC_TIMEZONE
               value: UTC

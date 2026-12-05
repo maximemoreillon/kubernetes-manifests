@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: postgres:15.1
+          image: postgres:15.20
           env:
             - name: POSTGRES_PASSWORD
               value: password

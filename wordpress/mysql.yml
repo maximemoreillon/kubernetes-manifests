@@ -31,7 +31,7 @@ spec:
             claimName: mysql
       containers:
         - name: mysql
-          image: mysql:5.7
+          image: mysql:26.10
           env:
             - name: MYSQL_DATABASE
               value: wordpress

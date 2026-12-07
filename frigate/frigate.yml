@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
         - name: frigate
-          image: ghcr.io/blakeblackshear/frigate:0.18.3
+          image: ghcr.io/blakeblackshear/frigate:0.18.4
 
           env:
             - name: OPENCV_FFMPEG_CAPTURE_OPTIONS # Forces RTSP over TCP

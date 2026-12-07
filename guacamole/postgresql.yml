@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: postgres:15.20
+          image: postgres:19.0
           env:
             - name: POSTGRES_PASSWORD
               value: guacpassword

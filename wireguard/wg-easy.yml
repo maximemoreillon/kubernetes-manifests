@@ -15,7 +15,7 @@ spec:
         app.kubernetes.io/name: wg-easy
     spec:
       containers:
-        - image: ghcr.io/wg-easy/wg-easy:14
+        - image: ghcr.io/wg-easy/wg-easy:15
           name: wg-easy
           env:
             - name: WG_HOST

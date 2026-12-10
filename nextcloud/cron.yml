@@ -15,7 +15,7 @@ spec:
         app.kubernetes.io/name: cron
     spec:
       containers:
-        - image: nextcloud:30.0.17
+        - image: nextcloud:35.0.3
           name: cron
           command:
             - /cron.sh

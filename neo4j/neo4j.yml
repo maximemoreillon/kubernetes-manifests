@@ -28,7 +28,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: neo4j
-          image: neo4j:5.26.34
+          image: neo4j:5.26.35
           volumeMounts:
             - mountPath: /data
               name: data

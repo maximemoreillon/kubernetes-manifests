@@ -31,7 +31,7 @@ spec:
             claimName: mongo
       containers:
         - name: mongo
-          image: mongo:9.0.8
+          image: mongo:9.0.9
           volumeMounts:
             - mountPath: /data/db
               name: mongo

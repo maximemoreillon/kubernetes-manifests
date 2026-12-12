@@ -31,7 +31,7 @@ spec:
             claimName: cloudbeaver
       containers:
         - name: cloudbeaver
-          image: dbeaver/cloudbeaver:23.3.5
+          image: dbeaver/cloudbeaver:26.3.0
           volumeMounts:
             - mountPath: /opt/cloudbeaver/workspace
               name: workspace

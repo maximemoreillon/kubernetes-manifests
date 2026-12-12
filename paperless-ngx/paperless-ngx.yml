@@ -62,7 +62,7 @@ spec:
     spec:
       containers:
         - name: paperless-ngx
-          image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
           envFrom:
             - secretRef:
                 name: paperless-ngx-env

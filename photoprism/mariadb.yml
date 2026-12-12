@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: mariadb
-          image: mariadb:10.11
+          image: mariadb:13.1
           env:
             - name: MYSQL_ROOT_PASSWORD
               value: photoprism

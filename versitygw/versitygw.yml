@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: versitygw
-          image: ghcr.io/versity/versitygw:v1.11.0
+          image: ghcr.io/versity/versitygw:v1.12.0
           env:
             - name: VGW_BACKEND
               value: posix

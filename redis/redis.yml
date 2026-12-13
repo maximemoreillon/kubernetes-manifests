@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: redis:6-alpine
+          image: redis:8-alpine
 ---
 apiVersion: v1
 kind: Service

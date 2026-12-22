@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: metabase
-          image: metabase/metabase:v0.66.2.1
+          image: metabase/metabase:v0.66.2.3
           env:
             - name: MB_DB_FILE
               value: /metabase-data/metabase.db

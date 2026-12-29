@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: qdrant
-          image: qdrant/qdrant:v1.20.4
+          image: qdrant/qdrant:v1.21.0
           volumeMounts:
             - mountPath: /qdrant/storage
               name: qdrant

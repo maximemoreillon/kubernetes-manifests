@@ -37,7 +37,7 @@ spec:
     spec:
       containers:
         - name: pihole
-          image: pihole/pihole:2026.11.0
+          image: pihole/pihole:2026.12.0
           envFrom:
             - secretRef:
                 name: pihole-env
